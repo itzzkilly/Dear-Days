@@ -5,9 +5,9 @@ require_once __DIR__ . '/config/bootstrap.php';
 $page = (string) ($_GET['page'] ?? 'dashboard');
 $user = current_user();
 
-// Seed one demo account and sample data only when the database is new.
+// Seed demo accounts only for local development.
 $seedCount = db()->query('SELECT COUNT(*) AS c FROM users')->fetch_assoc()['c'];
-if ((int) $seedCount === 0) {
+if (APP_ENV !== 'production' && (int) $seedCount === 0) {
     $adminHash = password_hash('admin123', PASSWORD_DEFAULT);
     $demoHash = password_hash('deardays123', PASSWORD_DEFAULT);
     db()->execute_query('INSERT INTO users (full_name,username,email,password_hash,role) VALUES (?,?,?,?,?)',

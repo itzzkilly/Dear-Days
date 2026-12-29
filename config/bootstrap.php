@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+const APP_ENV = 'local';
 
 session_set_cookie_params([
     'httponly' => true,
@@ -11,7 +12,7 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 
 require_once __DIR__ . '/db.php';
 
-$baseUrl = '/Dear-Days';
+$baseUrl = rtrim(str_replace('\\', '/', dirname((string) ($_SERVER['SCRIPT_NAME'] ?? '/index.php'))), '/');
 
 function csrf_token(): string
 {
