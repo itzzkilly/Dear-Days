@@ -1,7 +1,9 @@
 <?php
 declare(strict_types=1);
+
 require_once __DIR__ . '/config/bootstrap.php';
 
+// Resolve the requested page and current session user before routing.
 $page = (string) ($_GET['page'] ?? 'dashboard');
 $user = current_user();
 
